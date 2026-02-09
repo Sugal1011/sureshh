@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    animation: fadeIn 1.2s ease;
+}
+
+h1 {
+    color: #ff3366;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.heart {
+    font-size: 70px;
+    animation: beat 1s infinite;
+}
+
+.buttons {
+    margin-top: 25px;
+    position: relative;
+    height: 60px;
+}
+
+button {
+    padding: 12px 26px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff3366;
+    color: white;
+}
+
+.no {
+    background: #ddd;
+    position: absolute;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="questionCard">
+    <div class="heart">❤️</div>
+    <h1>Will You Be My Valentine?</h1>
+    <p>You make my days brighter just by being you.</p>
+
+    <div class="buttons">
+        <button class="yes" onclick="showMessage()">Yes 💖</button>
+        <button class="no" id="noBtn" onmouseover="moveNo()">No 😜</button>
+    </div>
+</div>
+
+<div class="card" id="messageCard" style="display:none;">
+    <h1>From My Heart 🍫🤍</h1>
+    <p>
+        I wasn’t there for the whole week, but I missed you every single moment.
+        Even when I was busy, my thoughts always came back to you.
+    </p>
+    <p>
+        Just like chocolate slowly melts and fills everything with sweetness,
+        you bring warmth and comfort to my heart in the simplest way.
+    </p>
+    <p>
+        I may not always be there physically,
+        but my heart is always with you.
+    </p>
+</div>
+
+<script>
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.left = Math.random() * 70 + "%";
+    btn.style.top = Math.random() * 40 + "px";
+}
+
+function showMessage() {
+    document.getElementById("questionCard").style.display = "none";
+    document.getElementById("messageCard").style.display = "block";
+}
+</script>
+
+</body>
+</html>
